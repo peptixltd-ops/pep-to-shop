@@ -9,198 +9,89 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WeightLossPeptidesRouteImport } from './routes/weight-loss-peptides'
-import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
-import { Route as TissueRepairPeptidesRouteImport } from './routes/tissue-repair-peptides'
-import { Route as ThankYouRouteImport } from './routes/thank-you'
-import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
-import { Route as StructuralResearchPeptidesRouteImport } from './routes/structural-research-peptides'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SitemapRouteImport } from './routes/sitemap'
-import { Route as ShopRouteImport } from './routes/shop'
-import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
-import { Route as SenolyticLongevityPeptidesRouteImport } from './routes/senolytic-longevity-peptides'
-import { Route as SenescenceResearchPeptidesRouteImport } from './routes/senescence-research-peptides'
-import { Route as ReviewsRouteImport } from './routes/reviews'
-import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
-import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
-import { Route as RecoveryPeptidesRouteImport } from './routes/recovery-peptides'
-import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as PressRouteImport } from './routes/press'
-import { Route as NootropicsPeptidesRouteImport } from './routes/nootropics-peptides'
-import { Route as NootropicsRouteImport } from './routes/nootropics'
-import { Route as NeuroResearchPeptidesRouteImport } from './routes/neuro-research-peptides'
-import { Route as LongevityPeptidesRouteImport } from './routes/longevity-peptides'
-import { Route as GrowthHormoneSecretagoguesRouteImport } from './routes/growth-hormone-secretagogues'
-import { Route as GrowthHormonePeptidesRouteImport } from './routes/growth-hormone-peptides'
-import { Route as Glp1ResearchPeptidesRouteImport } from './routes/glp1-research-peptides'
-import { Route as Glp1MetabolicPeptidesRouteImport } from './routes/glp1-metabolic-peptides'
-import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
-import { Route as FaqsRouteImport } from './routes/faqs'
-import { Route as EndocrineResearchPeptidesRouteImport } from './routes/endocrine-research-peptides'
-import { Route as DisclaimerRouteImport } from './routes/disclaimer'
-import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CognitiveNeuropeptidesRouteImport } from './routes/cognitive-neuropeptides'
-import { Route as CancellationPolicyRouteImport } from './routes/cancellation-policy'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BundlesIndexRouteImport } from './routes/bundles.index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CancellationPolicyRouteImport } from './routes/cancellation-policy'
+import { Route as CognitiveNeuropeptidesRouteImport } from './routes/cognitive-neuropeptides'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as EndocrineResearchPeptidesRouteImport } from './routes/endocrine-research-peptides'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
+import { Route as Glp1MetabolicPeptidesRouteImport } from './routes/glp1-metabolic-peptides'
+import { Route as Glp1ResearchPeptidesRouteImport } from './routes/glp1-research-peptides'
+import { Route as GrowthHormonePeptidesRouteImport } from './routes/growth-hormone-peptides'
+import { Route as GrowthHormoneSecretagoguesRouteImport } from './routes/growth-hormone-secretagogues'
+import { Route as LongevityPeptidesRouteImport } from './routes/longevity-peptides'
+import { Route as NeuroResearchPeptidesRouteImport } from './routes/neuro-research-peptides'
+import { Route as NootropicsRouteImport } from './routes/nootropics'
+import { Route as NootropicsPeptidesRouteImport } from './routes/nootropics-peptides'
+import { Route as PressRouteImport } from './routes/press'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as RecoveryPeptidesRouteImport } from './routes/recovery-peptides'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as ReturnsPolicyRouteImport } from './routes/returns-policy'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as SenescenceResearchPeptidesRouteImport } from './routes/senescence-research-peptides'
+import { Route as SenolyticLongevityPeptidesRouteImport } from './routes/senolytic-longevity-peptides'
+import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StructuralResearchPeptidesRouteImport } from './routes/structural-research-peptides'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as TissueRepairPeptidesRouteImport } from './routes/tissue-repair-peptides'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as WeightLossPeptidesRouteImport } from './routes/weight-loss-peptides'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as ProductHandleRouteImport } from './routes/product.$handle'
-import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
-import { Route as CoaRetaEgb0426Rt30RouteImport } from './routes/coa.reta-egb-0426-rt30'
-import { Route as BundlesSlugRouteImport } from './routes/bundles.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
-import { Route as ApiPublicNewsletterSubscribeRouteImport } from './routes/api/public/newsletter-subscribe'
+import { Route as BundlesIndexRouteImport } from './routes/bundles.index'
+import { Route as BundlesSlugRouteImport } from './routes/bundles.$slug'
+import { Route as CoaRetaEgb0426Rt30RouteImport } from './routes/coa.reta-egb-0426-rt30'
+import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
-import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as ApiPublicNewsletterSubscribeRouteImport } from './routes/api/public/newsletter-subscribe'
+import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 
-const WeightLossPeptidesRoute = WeightLossPeptidesRouteImport.update({
-  id: '/weight-loss-peptides',
-  path: '/weight-loss-peptides',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UnsubscribeRoute = UnsubscribeRouteImport.update({
-  id: '/unsubscribe',
-  path: '/unsubscribe',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TissueRepairPeptidesRoute = TissueRepairPeptidesRouteImport.update({
-  id: '/tissue-repair-peptides',
-  path: '/tissue-repair-peptides',
+const CancellationPolicyRoute = CancellationPolicyRouteImport.update({
+  id: '/cancellation-policy',
+  path: '/cancellation-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ThankYouRoute = ThankYouRouteImport.update({
-  id: '/thank-you',
-  path: '/thank-you',
+const CognitiveNeuropeptidesRoute = CognitiveNeuropeptidesRouteImport.update({
+  id: '/cognitive-neuropeptides',
+  path: '/cognitive-neuropeptides',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
-  id: '/terms-and-conditions',
-  path: '/terms-and-conditions',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StructuralResearchPeptidesRoute =
-  StructuralResearchPeptidesRouteImport.update({
-    id: '/structural-research-peptides',
-    path: '/structural-research-peptides',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapRoute = SitemapRouteImport.update({
-  id: '/sitemap',
-  path: '/sitemap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
-  id: '/shipping-policy',
-  path: '/shipping-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SenolyticLongevityPeptidesRoute =
-  SenolyticLongevityPeptidesRouteImport.update({
-    id: '/senolytic-longevity-peptides',
-    path: '/senolytic-longevity-peptides',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SenescenceResearchPeptidesRoute =
-  SenescenceResearchPeptidesRouteImport.update({
-    id: '/senescence-research-peptides',
-    path: '/senescence-research-peptides',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ReviewsRoute = ReviewsRouteImport.update({
-  id: '/reviews',
-  path: '/reviews',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReturnsPolicyRoute = ReturnsPolicyRouteImport.update({
-  id: '/returns-policy',
-  path: '/returns-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RefundPolicyRoute = RefundPolicyRouteImport.update({
-  id: '/refund-policy',
-  path: '/refund-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecoveryPeptidesRoute = RecoveryPeptidesRouteImport.update({
-  id: '/recovery-peptides',
-  path: '/recovery-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PressRoute = PressRouteImport.update({
-  id: '/press',
-  path: '/press',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NootropicsPeptidesRoute = NootropicsPeptidesRouteImport.update({
-  id: '/nootropics-peptides',
-  path: '/nootropics-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NootropicsRoute = NootropicsRouteImport.update({
-  id: '/nootropics',
-  path: '/nootropics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NeuroResearchPeptidesRoute = NeuroResearchPeptidesRouteImport.update({
-  id: '/neuro-research-peptides',
-  path: '/neuro-research-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LongevityPeptidesRoute = LongevityPeptidesRouteImport.update({
-  id: '/longevity-peptides',
-  path: '/longevity-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GrowthHormoneSecretagoguesRoute =
-  GrowthHormoneSecretagoguesRouteImport.update({
-    id: '/growth-hormone-secretagogues',
-    path: '/growth-hormone-secretagogues',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const GrowthHormonePeptidesRoute = GrowthHormonePeptidesRouteImport.update({
-  id: '/growth-hormone-peptides',
-  path: '/growth-hormone-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Glp1ResearchPeptidesRoute = Glp1ResearchPeptidesRouteImport.update({
-  id: '/glp1-research-peptides',
-  path: '/glp1-research-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Glp1MetabolicPeptidesRoute = Glp1MetabolicPeptidesRouteImport.update({
-  id: '/glp1-metabolic-peptides',
-  path: '/glp1-metabolic-peptides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
-  id: '/feed.xml',
-  path: '/feed.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqsRoute = FaqsRouteImport.update({
-  id: '/faqs',
-  path: '/faqs',
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EndocrineResearchPeptidesRoute =
@@ -209,44 +100,148 @@ const EndocrineResearchPeptidesRoute =
     path: '/endocrine-research-peptides',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DisclaimerRoute = DisclaimerRouteImport.update({
-  id: '/disclaimer',
-  path: '/disclaimer',
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CookiePolicyRoute = CookiePolicyRouteImport.update({
-  id: '/cookie-policy',
-  path: '/cookie-policy',
+const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
+  id: '/feed.xml',
+  path: '/feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const Glp1MetabolicPeptidesRoute = Glp1MetabolicPeptidesRouteImport.update({
+  id: '/glp1-metabolic-peptides',
+  path: '/glp1-metabolic-peptides',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CognitiveNeuropeptidesRoute = CognitiveNeuropeptidesRouteImport.update({
-  id: '/cognitive-neuropeptides',
-  path: '/cognitive-neuropeptides',
+const Glp1ResearchPeptidesRoute = Glp1ResearchPeptidesRouteImport.update({
+  id: '/glp1-research-peptides',
+  path: '/glp1-research-peptides',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CancellationPolicyRoute = CancellationPolicyRouteImport.update({
-  id: '/cancellation-policy',
-  path: '/cancellation-policy',
+const GrowthHormonePeptidesRoute = GrowthHormonePeptidesRouteImport.update({
+  id: '/growth-hormone-peptides',
+  path: '/growth-hormone-peptides',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const GrowthHormoneSecretagoguesRoute =
+  GrowthHormoneSecretagoguesRouteImport.update({
+    id: '/growth-hormone-secretagogues',
+    path: '/growth-hormone-secretagogues',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LongevityPeptidesRoute = LongevityPeptidesRouteImport.update({
+  id: '/longevity-peptides',
+  path: '/longevity-peptides',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const NeuroResearchPeptidesRoute = NeuroResearchPeptidesRouteImport.update({
+  id: '/neuro-research-peptides',
+  path: '/neuro-research-peptides',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BundlesIndexRoute = BundlesIndexRouteImport.update({
-  id: '/bundles/',
-  path: '/bundles/',
+const NootropicsRoute = NootropicsRouteImport.update({
+  id: '/nootropics',
+  path: '/nootropics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NootropicsPeptidesRoute = NootropicsPeptidesRouteImport.update({
+  id: '/nootropics-peptides',
+  path: '/nootropics-peptides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PressRoute = PressRouteImport.update({
+  id: '/press',
+  path: '/press',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecoveryPeptidesRoute = RecoveryPeptidesRouteImport.update({
+  id: '/recovery-peptides',
+  path: '/recovery-peptides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsPolicyRoute = ReturnsPolicyRouteImport.update({
+  id: '/returns-policy',
+  path: '/returns-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SenescenceResearchPeptidesRoute =
+  SenescenceResearchPeptidesRouteImport.update({
+    id: '/senescence-research-peptides',
+    path: '/senescence-research-peptides',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SenolyticLongevityPeptidesRoute =
+  SenolyticLongevityPeptidesRouteImport.update({
+    id: '/senolytic-longevity-peptides',
+    path: '/senolytic-longevity-peptides',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ShippingPolicyRoute = ShippingPolicyRouteImport.update({
+  id: '/shipping-policy',
+  path: '/shipping-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StructuralResearchPeptidesRoute =
+  StructuralResearchPeptidesRouteImport.update({
+    id: '/structural-research-peptides',
+    path: '/structural-research-peptides',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TissueRepairPeptidesRoute = TissueRepairPeptidesRouteImport.update({
+  id: '/tissue-repair-peptides',
+  path: '/tissue-repair-peptides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeightLossPeptidesRoute = WeightLossPeptidesRouteImport.update({
+  id: '/weight-loss-peptides',
+  path: '/weight-loss-peptides',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -254,19 +249,14 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductHandleRoute = ProductHandleRouteImport.update({
-  id: '/product/$handle',
-  path: '/product/$handle',
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
-  id: '/email/unsubscribe',
-  path: '/email/unsubscribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CoaRetaEgb0426Rt30Route = CoaRetaEgb0426Rt30RouteImport.update({
-  id: '/coa/reta-egb-0426-rt30',
-  path: '/coa/reta-egb-0426-rt30',
+const BundlesIndexRoute = BundlesIndexRouteImport.update({
+  id: '/bundles/',
+  path: '/bundles/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BundlesSlugRoute = BundlesSlugRouteImport.update({
@@ -274,14 +264,24 @@ const BundlesSlugRoute = BundlesSlugRouteImport.update({
   path: '/bundles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
+const CoaRetaEgb0426Rt30Route = CoaRetaEgb0426Rt30RouteImport.update({
+  id: '/coa/reta-egb-0426-rt30',
+  path: '/coa/reta-egb-0426-rt30',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
-  id: '/lovable/email/suppression',
-  path: '/lovable/email/suppression',
+const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
+  id: '/email/unsubscribe',
+  path: '/email/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductHandleRoute = ProductHandleRouteImport.update({
+  id: '/product/$handle',
+  path: '/product/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
+  id: '/api/public/contact',
+  path: '/api/public/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicNewsletterSubscribeRoute =
@@ -290,15 +290,15 @@ const ApiPublicNewsletterSubscribeRoute =
     path: '/api/public/newsletter-subscribe',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
-  id: '/api/public/contact',
-  path: '/api/public/contact',
+const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
+  id: '/lovable/email/suppression',
+  path: '/lovable/email/suppression',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LovableEmailTransactionalSendRoute =
-  LovableEmailTransactionalSendRouteImport.update({
-    id: '/lovable/email/transactional/send',
-    path: '/lovable/email/transactional/send',
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
   } as any)
 const LovableEmailTransactionalPreviewRoute =
@@ -307,10 +307,10 @@ const LovableEmailTransactionalPreviewRoute =
     path: '/lovable/email/transactional/preview',
     getParentRoute: () => rootRouteImport,
   } as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
+const LovableEmailTransactionalSendRoute =
+  LovableEmailTransactionalSendRouteImport.update({
+    id: '/lovable/email/transactional/send',
+    path: '/lovable/email/transactional/send',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -678,242 +678,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/weight-loss-peptides': {
-      id: '/weight-loss-peptides'
-      path: '/weight-loss-peptides'
-      fullPath: '/weight-loss-peptides'
-      preLoaderRoute: typeof WeightLossPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/unsubscribe': {
-      id: '/unsubscribe'
-      path: '/unsubscribe'
-      fullPath: '/unsubscribe'
-      preLoaderRoute: typeof UnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tissue-repair-peptides': {
-      id: '/tissue-repair-peptides'
-      path: '/tissue-repair-peptides'
-      fullPath: '/tissue-repair-peptides'
-      preLoaderRoute: typeof TissueRepairPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/thank-you': {
-      id: '/thank-you'
-      path: '/thank-you'
-      fullPath: '/thank-you'
-      preLoaderRoute: typeof ThankYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms-and-conditions': {
-      id: '/terms-and-conditions'
-      path: '/terms-and-conditions'
-      fullPath: '/terms-and-conditions'
-      preLoaderRoute: typeof TermsAndConditionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/structural-research-peptides': {
-      id: '/structural-research-peptides'
-      path: '/structural-research-peptides'
-      fullPath: '/structural-research-peptides'
-      preLoaderRoute: typeof StructuralResearchPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap': {
-      id: '/sitemap'
-      path: '/sitemap'
-      fullPath: '/sitemap'
-      preLoaderRoute: typeof SitemapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shipping-policy': {
-      id: '/shipping-policy'
-      path: '/shipping-policy'
-      fullPath: '/shipping-policy'
-      preLoaderRoute: typeof ShippingPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/senolytic-longevity-peptides': {
-      id: '/senolytic-longevity-peptides'
-      path: '/senolytic-longevity-peptides'
-      fullPath: '/senolytic-longevity-peptides'
-      preLoaderRoute: typeof SenolyticLongevityPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/senescence-research-peptides': {
-      id: '/senescence-research-peptides'
-      path: '/senescence-research-peptides'
-      fullPath: '/senescence-research-peptides'
-      preLoaderRoute: typeof SenescenceResearchPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reviews': {
-      id: '/reviews'
-      path: '/reviews'
-      fullPath: '/reviews'
-      preLoaderRoute: typeof ReviewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/returns-policy': {
-      id: '/returns-policy'
-      path: '/returns-policy'
-      fullPath: '/returns-policy'
-      preLoaderRoute: typeof ReturnsPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refund-policy': {
-      id: '/refund-policy'
-      path: '/refund-policy'
-      fullPath: '/refund-policy'
-      preLoaderRoute: typeof RefundPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/recovery-peptides': {
-      id: '/recovery-peptides'
-      path: '/recovery-peptides'
-      fullPath: '/recovery-peptides'
-      preLoaderRoute: typeof RecoveryPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-policy': {
-      id: '/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof PrivacyPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/press': {
-      id: '/press'
-      path: '/press'
-      fullPath: '/press'
-      preLoaderRoute: typeof PressRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nootropics-peptides': {
-      id: '/nootropics-peptides'
-      path: '/nootropics-peptides'
-      fullPath: '/nootropics-peptides'
-      preLoaderRoute: typeof NootropicsPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nootropics': {
-      id: '/nootropics'
-      path: '/nootropics'
-      fullPath: '/nootropics'
-      preLoaderRoute: typeof NootropicsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/neuro-research-peptides': {
-      id: '/neuro-research-peptides'
-      path: '/neuro-research-peptides'
-      fullPath: '/neuro-research-peptides'
-      preLoaderRoute: typeof NeuroResearchPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/longevity-peptides': {
-      id: '/longevity-peptides'
-      path: '/longevity-peptides'
-      fullPath: '/longevity-peptides'
-      preLoaderRoute: typeof LongevityPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/growth-hormone-secretagogues': {
-      id: '/growth-hormone-secretagogues'
-      path: '/growth-hormone-secretagogues'
-      fullPath: '/growth-hormone-secretagogues'
-      preLoaderRoute: typeof GrowthHormoneSecretagoguesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/growth-hormone-peptides': {
-      id: '/growth-hormone-peptides'
-      path: '/growth-hormone-peptides'
-      fullPath: '/growth-hormone-peptides'
-      preLoaderRoute: typeof GrowthHormonePeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/glp1-research-peptides': {
-      id: '/glp1-research-peptides'
-      path: '/glp1-research-peptides'
-      fullPath: '/glp1-research-peptides'
-      preLoaderRoute: typeof Glp1ResearchPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/glp1-metabolic-peptides': {
-      id: '/glp1-metabolic-peptides'
-      path: '/glp1-metabolic-peptides'
-      fullPath: '/glp1-metabolic-peptides'
-      preLoaderRoute: typeof Glp1MetabolicPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/feed.xml': {
-      id: '/feed.xml'
-      path: '/feed.xml'
-      fullPath: '/feed.xml'
-      preLoaderRoute: typeof FeedDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faqs': {
-      id: '/faqs'
-      path: '/faqs'
-      fullPath: '/faqs'
-      preLoaderRoute: typeof FaqsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/endocrine-research-peptides': {
-      id: '/endocrine-research-peptides'
-      path: '/endocrine-research-peptides'
-      fullPath: '/endocrine-research-peptides'
-      preLoaderRoute: typeof EndocrineResearchPeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/disclaimer': {
-      id: '/disclaimer'
-      path: '/disclaimer'
-      fullPath: '/disclaimer'
-      preLoaderRoute: typeof DisclaimerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cookie-policy': {
-      id: '/cookie-policy'
-      path: '/cookie-policy'
-      fullPath: '/cookie-policy'
-      preLoaderRoute: typeof CookiePolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cognitive-neuropeptides': {
-      id: '/cognitive-neuropeptides'
-      path: '/cognitive-neuropeptides'
-      fullPath: '/cognitive-neuropeptides'
-      preLoaderRoute: typeof CognitiveNeuropeptidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cancellation-policy': {
-      id: '/cancellation-policy'
-      path: '/cancellation-policy'
-      fullPath: '/cancellation-policy'
-      preLoaderRoute: typeof CancellationPolicyRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -923,18 +692,242 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/cancellation-policy': {
+      id: '/cancellation-policy'
+      path: '/cancellation-policy'
+      fullPath: '/cancellation-policy'
+      preLoaderRoute: typeof CancellationPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bundles/': {
-      id: '/bundles/'
-      path: '/bundles'
-      fullPath: '/bundles/'
-      preLoaderRoute: typeof BundlesIndexRouteImport
+    '/cognitive-neuropeptides': {
+      id: '/cognitive-neuropeptides'
+      path: '/cognitive-neuropeptides'
+      fullPath: '/cognitive-neuropeptides'
+      preLoaderRoute: typeof CognitiveNeuropeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/endocrine-research-peptides': {
+      id: '/endocrine-research-peptides'
+      path: '/endocrine-research-peptides'
+      fullPath: '/endocrine-research-peptides'
+      preLoaderRoute: typeof EndocrineResearchPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feed.xml': {
+      id: '/feed.xml'
+      path: '/feed.xml'
+      fullPath: '/feed.xml'
+      preLoaderRoute: typeof FeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glp1-metabolic-peptides': {
+      id: '/glp1-metabolic-peptides'
+      path: '/glp1-metabolic-peptides'
+      fullPath: '/glp1-metabolic-peptides'
+      preLoaderRoute: typeof Glp1MetabolicPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glp1-research-peptides': {
+      id: '/glp1-research-peptides'
+      path: '/glp1-research-peptides'
+      fullPath: '/glp1-research-peptides'
+      preLoaderRoute: typeof Glp1ResearchPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth-hormone-peptides': {
+      id: '/growth-hormone-peptides'
+      path: '/growth-hormone-peptides'
+      fullPath: '/growth-hormone-peptides'
+      preLoaderRoute: typeof GrowthHormonePeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth-hormone-secretagogues': {
+      id: '/growth-hormone-secretagogues'
+      path: '/growth-hormone-secretagogues'
+      fullPath: '/growth-hormone-secretagogues'
+      preLoaderRoute: typeof GrowthHormoneSecretagoguesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/longevity-peptides': {
+      id: '/longevity-peptides'
+      path: '/longevity-peptides'
+      fullPath: '/longevity-peptides'
+      preLoaderRoute: typeof LongevityPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neuro-research-peptides': {
+      id: '/neuro-research-peptides'
+      path: '/neuro-research-peptides'
+      fullPath: '/neuro-research-peptides'
+      preLoaderRoute: typeof NeuroResearchPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nootropics': {
+      id: '/nootropics'
+      path: '/nootropics'
+      fullPath: '/nootropics'
+      preLoaderRoute: typeof NootropicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nootropics-peptides': {
+      id: '/nootropics-peptides'
+      path: '/nootropics-peptides'
+      fullPath: '/nootropics-peptides'
+      preLoaderRoute: typeof NootropicsPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/press': {
+      id: '/press'
+      path: '/press'
+      fullPath: '/press'
+      preLoaderRoute: typeof PressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recovery-peptides': {
+      id: '/recovery-peptides'
+      path: '/recovery-peptides'
+      fullPath: '/recovery-peptides'
+      preLoaderRoute: typeof RecoveryPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns-policy': {
+      id: '/returns-policy'
+      path: '/returns-policy'
+      fullPath: '/returns-policy'
+      preLoaderRoute: typeof ReturnsPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/senescence-research-peptides': {
+      id: '/senescence-research-peptides'
+      path: '/senescence-research-peptides'
+      fullPath: '/senescence-research-peptides'
+      preLoaderRoute: typeof SenescenceResearchPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/senolytic-longevity-peptides': {
+      id: '/senolytic-longevity-peptides'
+      path: '/senolytic-longevity-peptides'
+      fullPath: '/senolytic-longevity-peptides'
+      preLoaderRoute: typeof SenolyticLongevityPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shipping-policy': {
+      id: '/shipping-policy'
+      path: '/shipping-policy'
+      fullPath: '/shipping-policy'
+      preLoaderRoute: typeof ShippingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/structural-research-peptides': {
+      id: '/structural-research-peptides'
+      path: '/structural-research-peptides'
+      fullPath: '/structural-research-peptides'
+      preLoaderRoute: typeof StructuralResearchPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tissue-repair-peptides': {
+      id: '/tissue-repair-peptides'
+      path: '/tissue-repair-peptides'
+      fullPath: '/tissue-repair-peptides'
+      preLoaderRoute: typeof TissueRepairPeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weight-loss-peptides': {
+      id: '/weight-loss-peptides'
+      path: '/weight-loss-peptides'
+      fullPath: '/weight-loss-peptides'
+      preLoaderRoute: typeof WeightLossPeptidesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -944,25 +937,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/$handle': {
-      id: '/product/$handle'
-      path: '/product/$handle'
-      fullPath: '/product/$handle'
-      preLoaderRoute: typeof ProductHandleRouteImport
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/email/unsubscribe': {
-      id: '/email/unsubscribe'
-      path: '/email/unsubscribe'
-      fullPath: '/email/unsubscribe'
-      preLoaderRoute: typeof EmailUnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/coa/reta-egb-0426-rt30': {
-      id: '/coa/reta-egb-0426-rt30'
-      path: '/coa/reta-egb-0426-rt30'
-      fullPath: '/coa/reta-egb-0426-rt30'
-      preLoaderRoute: typeof CoaRetaEgb0426Rt30RouteImport
+    '/bundles/': {
+      id: '/bundles/'
+      path: '/bundles'
+      fullPath: '/bundles/'
+      preLoaderRoute: typeof BundlesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bundles/$slug': {
@@ -972,25 +958,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BundlesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
+    '/coa/reta-egb-0426-rt30': {
+      id: '/coa/reta-egb-0426-rt30'
+      path: '/coa/reta-egb-0426-rt30'
+      fullPath: '/coa/reta-egb-0426-rt30'
+      preLoaderRoute: typeof CoaRetaEgb0426Rt30RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/suppression': {
-      id: '/lovable/email/suppression'
-      path: '/lovable/email/suppression'
-      fullPath: '/lovable/email/suppression'
-      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+    '/email/unsubscribe': {
+      id: '/email/unsubscribe'
+      path: '/email/unsubscribe'
+      fullPath: '/email/unsubscribe'
+      preLoaderRoute: typeof EmailUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/newsletter-subscribe': {
-      id: '/api/public/newsletter-subscribe'
-      path: '/api/public/newsletter-subscribe'
-      fullPath: '/api/public/newsletter-subscribe'
-      preLoaderRoute: typeof ApiPublicNewsletterSubscribeRouteImport
+    '/product/$handle': {
+      id: '/product/$handle'
+      path: '/product/$handle'
+      fullPath: '/product/$handle'
+      preLoaderRoute: typeof ProductHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/contact': {
@@ -1000,11 +986,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/transactional/send': {
-      id: '/lovable/email/transactional/send'
-      path: '/lovable/email/transactional/send'
-      fullPath: '/lovable/email/transactional/send'
-      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
+    '/api/public/newsletter-subscribe': {
+      id: '/api/public/newsletter-subscribe'
+      path: '/api/public/newsletter-subscribe'
+      fullPath: '/api/public/newsletter-subscribe'
+      preLoaderRoute: typeof ApiPublicNewsletterSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/suppression': {
+      id: '/lovable/email/suppression'
+      path: '/lovable/email/suppression'
+      fullPath: '/lovable/email/suppression'
+      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/transactional/preview': {
@@ -1014,11 +1014,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/queue/process': {
-      id: '/lovable/email/queue/process'
-      path: '/lovable/email/queue/process'
-      fullPath: '/lovable/email/queue/process'
-      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+    '/lovable/email/transactional/send': {
+      id: '/lovable/email/transactional/send'
+      path: '/lovable/email/transactional/send'
+      fullPath: '/lovable/email/transactional/send'
+      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
