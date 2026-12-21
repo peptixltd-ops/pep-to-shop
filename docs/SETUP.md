@@ -23,6 +23,8 @@ npx medusa exec ./src/scripts/seed.ts
 npx medusa develop
 ```
 
+`db:migrate` also creates the `storefront_event` table used by first-party analytics. The admin Dashboard at `/app/dashboard` reads `GET /admin/analytics/dashboard`.
+
 The seed writes the publishable key and region id to `apps/storefront/.env.local`. Admin: http://localhost:9000/app when `MEDUSA_DISABLE_ADMIN` is not `true`. Store API: http://localhost:9000
 
 Seeded catalogue: the 19 public Pondok Peptides products (vendor `Pondok Peptides`) with their Shopify prices, SKUs, and image URLs. UK region, GBP, stock location Barking (131A Movers Lane, IG11 7UQ). Shipping is calculated: Royal Mail Tracked 24, £4.95, free over £75, UK only. Those figures come from the shipping policy and stay in `packages/config/shipping.mjs` until a reviewed Shopify shipping import replaces them.
