@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { ShopifyProduct } from "@/lib/shopify";
 import { trackAddToCart } from "@/lib/analytics";
+import { trackStoreAddToCart } from "@/lib/first-party-analytics";
 
 export interface CartItem {
   lineId: string | null;
@@ -59,12 +60,28 @@ export const useCartStore = create<CartStore>()(
           quantity: item.quantity,
           variant: item.variantTitle,
         });
+        trackStoreAddToCart({
+          product_id: item.product.node.handle,
+          variant_id: item.variantId,
+          quantity: item.quantity,
+          value: Number(item.price.amount) * item.quantity,
+        });
       },
       updateQuantity: async (variantId, quantity) => {
+        const previous = get().items.find((item) => item.variantId === variantId);
         const items = get().items
           .map((item) => (item.variantId === variantId ? { ...item, quantity } : item))
           .filter((item) => item.quantity > 0);
         set({ items, checkoutUrl: items.length ? "/checkout" : null });
+        if (previous && quantity > previous.quantity) {
+          const delta = quantity - previous.quantity;
+          trackStoreAddToCart({
+            product_id: previous.product.node.handle,
+            variant_id: previous.variantId,
+            quantity: delta,
+            value: Number(previous.price.amount) * delta,
+          });
+        }
       },
       removeItem: async (variantId) => {
         const items = get().items.filter((item) => item.variantId !== variantId);
