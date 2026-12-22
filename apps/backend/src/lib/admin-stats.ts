@@ -6,8 +6,9 @@
 const TZ = "Europe/London"
 const DAY = 86_400_000
 
-export type RangeKey = "today" | "7d" | "30d" | "90d" | "all" | "custom"
+export type RangeKey = "today" | "yesterday" | "7d" | "30d" | "90d" | "ytd" | "all" | "custom"
 export type CustomRange = { from: string; to: string }
+export const STATS_RANGES: RangeKey[] = ["today", "yesterday", "7d", "30d", "90d", "ytd", "all", "custom"]
 
 const CUSTOM_MIN = "2020-01-01"
 const CUSTOM_MAX_DAYS = 3660
@@ -51,6 +52,16 @@ export function resolveRange(range: RangeKey, now = new Date(), firstOrder?: Dat
   if (range === "today") {
     start = londonMidnight(today)
     prev = { start: londonMidnight(addDays(today, -1)), end: start }
+  } else if (range === "yesterday") {
+    start = londonMidnight(addDays(today, -1))
+    const end = londonMidnight(today)
+    prev = { start: londonMidnight(addDays(today, -2)), end: start }
+    return { start, end: new Date(end.getTime() - 1), prev }
+  } else if (range === "ytd") {
+    const yearStart = `${today.slice(0, 4)}-01-01`
+    start = londonMidnight(yearStart)
+    const days = daysBetween(yearStart, today) + 1
+    prev = { start: londonMidnight(addDays(yearStart, -days)), end: start }
   } else if (range === "custom" && custom) {
     const n = daysBetween(custom.from, custom.to) + 1
     start = londonMidnight(custom.from)

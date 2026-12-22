@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useCartStore } from "@/stores/cartStore";
 import { formatPrice } from "@/lib/shopify";
+import { getStorefrontSessionId } from "@/lib/first-party-analytics";
 
 const CODES = [
   { code: "+44", label: "United Kingdom +44" },
@@ -30,6 +31,10 @@ export default function CheckoutPage() {
   const [options, setOptions] = useState<ShippingOption[]>([]);
   const [selected, setSelected] = useState("");
   const [shippingError, setShippingError] = useState("");
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [reminderOptIn, setReminderOptIn] = useState(false);
   const currency = items[0]?.price.currencyCode || "GBP";
   const goods = useMemo(() => items.reduce((sum, item) => sum + Number(item.price.amount) * item.quantity, 0), [items]);
   const chosen = options.find((option) => option.id === selected) || null;
@@ -72,6 +77,36 @@ export default function CheckoutPage() {
       cancelled = true;
     };
   }, [itemKey]);
+
+  useEffect(() => {
+    if (!items.length) return;
+    const handle = window.setTimeout(() => {
+      const optedIn = reminderOptIn && email.includes("@");
+      fetch("/api/abandoned-cart", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email,
+          customer_name: `${firstName} ${lastName}`.trim(),
+          session_id: getStorefrontSessionId(),
+          opted_in: optedIn,
+          items: items.map((item) => ({
+            sku: item.sku,
+            title: item.product.node.title,
+            variant: item.variantTitle,
+            quantity: item.quantity,
+            unit_price_gbp: Number(item.price.amount),
+          })),
+          subtotal_gbp: goods,
+          shipping_gbp: shipping,
+          total_gbp: chosen && chargedTotal != null ? chargedTotal : goods + shipping,
+        }),
+      }).catch(() => {
+        /* Reminder capture must not interrupt checkout. */
+      });
+    }, 600);
+    return () => window.clearTimeout(handle);
+  }, [email, firstName, lastName, reminderOptIn, itemKey, goods, shipping, chargedTotal, chosen, items]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -132,10 +167,20 @@ export default function CheckoutPage() {
         <form onSubmit={onSubmit} className="mt-10 grid lg:grid-cols-[1.4fr_0.8fr] gap-10">
           <div className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
-              <input name="first_name" required placeholder="First name" className="border border-border px-4 py-3 text-sm" />
-              <input name="last_name" required placeholder="Last name" className="border border-border px-4 py-3 text-sm" />
+              <input name="first_name" required placeholder="First name" value={firstName} onChange={(event) => setFirstName(event.target.value)} className="border border-border px-4 py-3 text-sm" />
+              <input name="last_name" required placeholder="Last name" value={lastName} onChange={(event) => setLastName(event.target.value)} className="border border-border px-4 py-3 text-sm" />
             </div>
-            <input name="email" type="email" required placeholder="Email" className="w-full border border-border px-4 py-3 text-sm" />
+            <input name="email" type="email" required placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} className="w-full border border-border px-4 py-3 text-sm" />
+            <label className="flex items-start gap-2 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                name="reminder_opt_in"
+                checked={reminderOptIn}
+                onChange={(event) => setReminderOptIn(event.target.checked)}
+                className="mt-1"
+              />
+              <span>Email me reminders about my basket and exclusive offers</span>
+            </label>
             <div className="grid sm:grid-cols-[220px_1fr] gap-4">
               <select aria-label="Country code" value={countryCode} onChange={(event) => setCountryCode(event.target.value)} className="border border-border px-3 py-3 text-sm bg-background">
                 {CODES.map((entry) => <option key={entry.code} value={entry.code}>{entry.label}</option>)}

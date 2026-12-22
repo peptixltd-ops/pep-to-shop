@@ -23,7 +23,7 @@ npx medusa exec ./src/scripts/seed.ts
 npx medusa develop
 ```
 
-`db:migrate` also creates the `storefront_event` table used by first-party analytics. The admin Dashboard at `/app/dashboard` reads `GET /admin/analytics/dashboard`.
+`db:migrate` also creates the `storefront_event` table used by first-party analytics and the `abandoned_cart` table used by basket reminders. The admin Dashboard at `/app/dashboard` reads `GET /admin/analytics/dashboard` for traffic and `GET /admin/stats` for sales, fulfilment, payments, and the UK postcode heatmap. Abandoned-cart snapshots are listed at `GET /admin/abandoned-carts`, with basket detail at `/app/abandoned-carts/:id`.
 
 The seed writes the publishable key and region id to `apps/storefront/.env.local`. Admin: http://localhost:9000/app when `MEDUSA_DISABLE_ADMIN` is not `true`. Store API: http://localhost:9000
 
@@ -78,6 +78,8 @@ node migration/shopify/request-password-reset.mjs --email person@example.com
 ## Email
 
 From address is `info@pondokpeptides.com` via `EMAIL_FROM` and `EMAIL_FROM_NAME`. Default transport is `log`: one JSON line per message in the backend outbox. Newsletter signup stores the address locally and returns the on-page code. It does not send mail.
+
+Abandoned-cart reminders stay off until `ABANDONED_CART_EMAILS_ENABLED=true`. Capture still requires the checkout checkbox, which is unticked by default. `STRIPE_ABANDONED_CART_API_KEY` is optional and is used only on the server to create reminder Payment Links. Checkout itself stays on the existing Wallid / sandbox providers. If `RESEND_API_KEY` is set, reminder emails are delivered through Resend.
 
 ## Payments
 

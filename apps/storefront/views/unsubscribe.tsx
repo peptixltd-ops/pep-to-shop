@@ -33,12 +33,12 @@ function UnsubscribePage() {
       return
     }
     setToken(t)
-    fetch(`/email/unsubscribe?token=${encodeURIComponent(t)}`)
+    fetch(`/api/abandoned-cart/unsubscribe?token=${encodeURIComponent(t)}`)
       .then(async (r) => {
         const j = await r.json().catch(() => ({}))
         if (!r.ok) return setState({ kind: 'invalid', message: j.error || 'Invalid or expired link.' })
         if (j.valid === false && j.reason === 'already_unsubscribed') return setState({ kind: 'already' })
-        if (j.valid) return setState({ kind: 'ready' })
+        if (j.success || j.valid) return setState({ kind: 'success' })
         setState({ kind: 'invalid', message: 'Unable to validate link.' })
       })
       .catch(() => setState({ kind: 'invalid', message: 'Network error.' }))
@@ -48,7 +48,7 @@ function UnsubscribePage() {
     if (!token) return
     setState({ kind: 'submitting' })
     try {
-      const r = await fetch('/email/unsubscribe', {
+      const r = await fetch('/api/abandoned-cart/unsubscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token }),
@@ -72,12 +72,12 @@ function UnsubscribePage() {
       {state.kind === 'already' && <p className="text-muted-foreground">This email address is already unsubscribed.</p>}
       {state.kind === 'ready' && (
         <>
-          <p className="text-muted-foreground mb-6">Click below to confirm you no longer wish to receive emails from Pondok Peptides.</p>
+          <p className="text-muted-foreground mb-6">Click below to confirm you no longer wish to receive basket reminder emails from Pondok Peptides.</p>
           <button onClick={confirm} className="bg-primary text-primary-foreground px-7 py-3.5 text-sm uppercase tracking-wider hover:bg-primary/90">Confirm unsubscribe</button>
         </>
       )}
       {state.kind === 'submitting' && <p className="text-muted-foreground">Processing…</p>}
-      {state.kind === 'success' && <p className="text-ink">You've been unsubscribed. We're sorry to see you go.</p>}
+      {state.kind === 'success' && <p className="text-ink">You've been unsubscribed from Pondok Peptides basket reminders.</p>}
       {state.kind === 'error' && <p className="text-error">{state.message}</p>}
     </div>
   )
