@@ -41,6 +41,61 @@ export function sentField(step: ReminderStep): "step1_sent_at" | "step2_sent_at"
   return step === 1 ? "step1_sent_at" : step === 2 ? "step2_sent_at" : "step3_sent_at"
 }
 
+export async function sendAbandonedCartNow(
+  cart: AbandonedCartRecord,
+  step: ReminderStep,
+  deps: SendDeps,
+): Promise<{ sent: boolean; step?: ReminderStep; reason: string; stripe: boolean }> {
+  const env = deps.env || process.env
+  if (!reminderEmailsEnabled(env)) return { sent: false, reason: "disabled", stripe: false }
+  if (!canSendReminder(cart)) {
+    if (cart.unsubscribed_at) return { sent: false, reason: "unsubscribed", stripe: false }
+    if (cart.recovered_at) return { sent: false, reason: "recovered", stripe: false }
+    return { sent: false, reason: "not_opted_in", stripe: false }
+  }
+  if (cart[sentField(step)]) return { sent: false, reason: "already_sent", stripe: false }
+
+  const paid = await deps.findPaidOrder(cart)
+  if (paid) {
+    await deps.markRecovered(cart.id)
+    return { sent: false, reason: `paid_order:${paid.reason}`, stripe: false }
+  }
+
+  const stripe = await getOrCreateStripePaymentLink({
+    cart,
+    step,
+    apiKey: env.STRIPE_ABANDONED_CART_API_KEY,
+    fetchImpl: deps.fetchImpl,
+    log: deps.log,
+  })
+  if (stripe.url && !stripe.cached) {
+    await deps.saveStripeUrl(cart.id, step, stripe.url)
+  }
+
+  const rendered = renderAbandonedCartEmail({
+    step,
+    cart: {
+      customer_name: cart.customer_name,
+      email: cart.email,
+      items: cart.items || [],
+      subtotal_gbp: Number(cart.subtotal_gbp) || 0,
+      shipping_gbp: Number(cart.shipping_gbp) || 0,
+      total_gbp: Number(cart.total_gbp) || 0,
+      unsubscribe_token: cart.unsubscribe_token,
+    },
+    stripeUrl: stripe.url,
+  })
+
+  const send = deps.sendEmail || sendAbandonedCartEmail
+  await send(
+    { to: cart.email, subject: rendered.subject, html: rendered.html, text: rendered.text },
+    env,
+    deps.fetchImpl,
+  )
+  await deps.markSent(cart.id, step)
+  return { sent: true, step, reason: `sent_step_${step}_${STEP_DISCOUNT_PERCENT[step]}`, stripe: Boolean(stripe.url) }
+}
+
 export async function processAbandonedCart(
   cart: AbandonedCartRecord,
   deps: SendDeps,

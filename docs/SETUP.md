@@ -23,7 +23,7 @@ npx medusa exec ./src/scripts/seed.ts
 npx medusa develop
 ```
 
-`db:migrate` also creates the `storefront_event` table used by first-party analytics and the `abandoned_cart` table used by basket reminders. The admin Dashboard at `/app/dashboard` reads `GET /admin/analytics/dashboard`. Abandoned-cart snapshots are listed at `GET /admin/abandoned-carts`.
+`db:migrate` also creates the `storefront_event` table used by first-party analytics and the `abandoned_cart` table used by basket reminders. The admin Dashboard at `/app/dashboard` reads `GET /admin/analytics/dashboard` for traffic and `GET /admin/stats` for sales, fulfilment, payments, and the UK postcode heatmap. Abandoned-cart snapshots are listed at `GET /admin/abandoned-carts`, with basket detail at `/app/abandoned-carts/:id`.
 
 The seed writes the publishable key and region id to `apps/storefront/.env.local`. Admin: http://localhost:9000/app when `MEDUSA_DISABLE_ADMIN` is not `true`. Store API: http://localhost:9000
 
