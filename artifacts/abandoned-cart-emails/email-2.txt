@@ -1,0 +1,16 @@
+Pondok Peptides
+Still thinking it over?
+Hello Alex,
+Your Pondok Peptides basket is still saved. This reminder includes 10% off the original GBP total if you would like to complete the order.
+- Retatrutide · 10mg × 1: £59.00
+- BPC-157 / TB-500 Mix · 20mg blend × 1: £60.00
+Goods: £119.00
+UK shipping: £4.95
+Original total: £123.95
+Total with 10% off: £111.56
+Pay by Card Now: https://buy.stripe.com/test_pondok_preview?prefilled_email=alex.morgan%40example.com
+Return to checkout: https://www.pondokpeptides.com/checkout
+All products are supplied strictly for in-vitro laboratory research purposes only. Not for human or veterinary use.
+Oxford Research Syndicate Ltd, trading as Pondok Peptides, Company No. 17207898
+131A Movers Lane, Barking, IG11 7UQ, United Kingdom
+Unsubscribe: https://www.pondokpeptides.com/unsubscribe?token=preview-unsubscribe-token

@@ -187,6 +187,15 @@ export function trackStoreCheckout(path: string) {
   } catch { /* ignore */ }
 }
 
+export function getStorefrontSessionId() {
+  if (typeof window === "undefined") return ""
+  try {
+    return touchSession().id
+  } catch {
+    return ""
+  }
+}
+
 export function storedBasketHasItems() {
   if (typeof window === "undefined") return false
   try {
